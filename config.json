@@ -1,0 +1,12 @@
+{
+  "timezone": "Asia/Kolkata",
+  "graphHost": "https://graph.instagram.com",
+  "graphVersion": "v21.0",
+  "imageBaseUrl": "https://raw.githubusercontent.com/YOUR-GITHUB-NAME/onecare-instagram/main/images/",
+  "captionFooter": [
+    "📞 Call: +91 90788 76486",
+    "📍 Ground Floor, Hotel Aristocrat, Paradeep, Odisha 754142",
+    "🌐 onecare.regenwellness.co.in"
+  ],
+  "hashtags": ["#OneCare", "#Paradeep", "#Odisha", "#HealthyParadeep", "#ClinicNearMe", "#FamilyDoctor"]
+}

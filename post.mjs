@@ -20,7 +20,8 @@ console.log(`Post for ${today}\nImage: ${imageUrl}\n--- caption ---\n${caption}\
 if(!live){console.log('Dry run: nothing sent. Add --live to publish.');process.exit(0)}
 const {IG_USER_ID:uid,IG_ACCESS_TOKEN:token}=process.env;
 if(!uid||!token){console.error('Missing IG_USER_ID or IG_ACCESS_TOKEN.');process.exit(1)}
-const base=`${cfg.graphHost}/${cfg.graphVersion}`;
+const host=token.startsWith('EAA')?'https://graph.facebook.com':cfg.graphHost;
+const base=`${host}/${cfg.graphVersion}`;
 async function call(method,url,params){
   const body=new URLSearchParams({...params,access_token:token});
   const r=method==='GET'?await fetch(url+'?'+body):await fetch(url,{method,body});

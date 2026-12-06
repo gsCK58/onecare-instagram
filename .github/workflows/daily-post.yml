@@ -1,8 +1,16 @@
 name: Daily Instagram post
 on:
   schedule:
-    - cron: "30 4 * * *"   # 04:30 UTC = 10:00 AM India time, every day
+    # GitHub often starts scheduled jobs late (sometimes hours) or skips them on quiet repositories,
+    # so we try several times a day. The script posts each day's post only once.
+    - cron: "17 4 * * *"    # ~9:47 AM India time
+    - cron: "17 6 * * *"    # ~11:47 AM
+    - cron: "17 9 * * *"    # ~2:47 PM
+    - cron: "17 12 * * *"   # ~5:47 PM
   workflow_dispatch: {}     # lets you run it by hand from the Actions tab
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
